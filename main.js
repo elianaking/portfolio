@@ -274,10 +274,10 @@ const PROJECTS = [
     title: 'Squeaky Clean',
     summary: 'A walnut wardrobe that cleans your clothes where they hang, so you never need a washing machine.',
     tags: ['Product', 'Interaction', 'Speculative'],
-    context: 'IND 475',
+    context: 'IND 475, speculative concept',
     role: 'Mood board, concept description, sketches, technical diagrams, UI and Figma prototype', timeline: 'Fall 2026, one semester', team: 'Eliana King, Alex Waters, Sarah Mason',
     link: { label: 'Try the prototype in Figma', href: 'https://www.figma.com/proto/FjfGaKroYm2PifQN5ckcmD/Laundry-UI-v2?node-id=1-139&p=f&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A130&show-proto-sidebar=1' },
-    cover: 'images/squeaky-clean/cover.jpg', coverAlt: 'Marker rendering of a rounded walnut wardrobe with glass doors, hanging clothes, drawers, and a terracotta tile side panel',
+    cover: 'images/squeaky-clean/cover.jpg', coverAlt: 'A rounded walnut wardrobe with frosted glass doors and four drawers in a sunlit bedroom',
     overview: 'Squeaky Clean is a walnut wardrobe that stores and cleans clothes in the same place. Sealed zones circulate ozone to refresh garments, a steam drawer treats stains, and terracotta catalyst tiles turn the ozone back into clean oxygen. Built-in scanners read each garment’s fabric to set the right clean, and a DNA care label keeps a record that travels with the garment for resale or recycling. It’s a speculative concept, built on technologies that already work in medical, industrial and recycling settings but not yet at home.',
     market: {
       intro: 'Why does a 2026 washer still look and work like one from 1947? The drum, motor and wash-rinse-spin process have barely changed since the early 1900s. Today’s machines add heat-pump drying, AI cycles, auto dosing and apps, but water and energy are still their biggest impacts, and laundry microfibers make up about a third of primary ocean microplastics. Ozone disinfection and fabric sensing already work in hospitals and industry, just not in home laundry. We mapped each technology across three horizons: what people use now, where it already exists, and how it could work at home.',
@@ -293,8 +293,6 @@ const PROJECTS = [
       takeaway: 'The technologies already exist. The product doesn’t, so Squeaky Clean brings them home in one piece of furniture.',
     },
     process: [
-      { title: 'Scenarios', text: 'We started with two scenario collages imagining where home technology could go: one crowded and industrial, one calm and green.',
-        groups: [{ cols: 2, images: [['scenario-1', 'Scenario collage: an industrial future', [1800, 1013]], ['scenario-2', 'Scenario collage: a calm, green future', [1800, 1013]]] }] },
       { title: 'Mood board', text: 'I pulled together the materials and details that shaped the look: warm walnut, terracotta breeze blocks, fluted glass, and soft rounded corners.',
         groups: [{ cols: 1, images: [['mood-board', 'Mood board', [1800, 1013]]] }] },
       { title: 'Concept exploration', text: 'We explored three directions, from grounded to blue sky: a cabinet with sealed cleaning chambers, a rotating carousel closet, and a porous ceramic shell that breathes. We moved forward with the zoned cabinet, which fits a standard closet footprint, then worked out how a sealed zone keeps ozone in and how a scanning strip identifies each garment.',
