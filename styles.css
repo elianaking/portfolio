@@ -751,3 +751,8 @@ p, li, dd, td, th, blockquote { text-wrap: pretty; }
 /* Final photo gallery in the Outcome section */
 .case .final-shots { margin-top: 32px; position: relative; left: 50%; transform: translateX(-50%); width: max(100%, min(calc(1240px - 2 * var(--gutter)), calc(100vw - 2 * var(--gutter) - 24px))); }
 
+
+/* Market section intro paragraph, and a three-list "How it works" */
+.case .market-intro { margin: 0 0 32px; max-width: 72ch; }
+.next-cols:has(> div:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .next-cols:has(> div:nth-child(3)) { grid-template-columns: 1fr; } }

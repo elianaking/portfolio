@@ -269,6 +269,65 @@ const PROJECTS = [
     tools: [],
   },
   {
+    // REAL PROJECT. IND 475 group studio project. CAD (images marked "Team CAD") by Alex Waters.
+    slug: 'squeaky-clean', featured: true,
+    title: 'Squeaky Clean',
+    summary: 'A walnut wardrobe that cleans your clothes where they hang, so you never need a washing machine.',
+    tags: ['Product', 'Interaction', 'Speculative'],
+    context: 'IND 475',
+    role: 'Mood board, concept description, sketches, technical diagrams, UI and Figma prototype', timeline: 'Fall 2026, one semester', team: 'Eliana King, Alex Waters, Sarah Mason',
+    link: { label: 'Try the prototype in Figma', href: 'https://www.figma.com/proto/FjfGaKroYm2PifQN5ckcmD/Laundry-UI-v2?node-id=1-139&p=f&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A130&show-proto-sidebar=1' },
+    cover: 'images/squeaky-clean/cover.jpg', coverAlt: 'Marker rendering of a rounded walnut wardrobe with glass doors, hanging clothes, drawers, and a terracotta tile side panel',
+    overview: 'Squeaky Clean is a walnut wardrobe that stores and cleans clothes in the same place. Sealed zones circulate ozone to refresh garments, a steam drawer treats stains, and terracotta catalyst tiles turn the ozone back into clean oxygen. Built-in scanners read each garment’s fabric to set the right clean, and a DNA care label keeps a record that travels with the garment for resale or recycling. It’s a speculative concept, built on technologies that already work in medical, industrial and recycling settings but not yet at home.',
+    market: {
+      intro: 'Why does a 2026 washer still look and work like one from 1947? The drum, motor and wash-rinse-spin process have barely changed since the early 1900s. Today’s machines add heat-pump drying, AI cycles, auto dosing and apps, but water and energy are still their biggest impacts, and laundry microfibers make up about a third of primary ocean microplastics. Ozone disinfection and fabric sensing already work in hospitals and industry, just not in home laundry. We mapped each technology across three horizons: what people use now, where it already exists, and how it could work at home.',
+      labels: { product: 'Technology', base: 'H1: today', price: 'H2: in industry', note: 'H3: in the home' },
+      fit: 'Squeaky Clean',
+      rows: [
+        { product: 'Ozone cleaning', base: 'Laundry detergent', price: 'Medical ozone disinfection, enzyme detergent', note: 'Home ozone cleaning with adjustable concentration' },
+        { product: 'Catalyst tiles', base: 'Chemical and air filters', price: 'Activated carbon absorption', note: 'Carulite 200 catalyst tiles that turn ozone back into oxygen' },
+        { product: 'NIR scanner', base: 'Manual sorting and care labels', price: 'NIR sorting in recycling and industry', note: 'Home NIR scanning linked to RFID tags' },
+        { product: 'RFID tags', base: 'Clothing material tags', price: 'Single-use RFID for payments and information', note: 'Updatable tags that hold a garment’s passport and history' },
+        { product: 'DNA data storage', base: 'Hard drives and paper files', price: 'Long-term magnetic tape storage', note: 'Home DNA data storage' },
+      ],
+      takeaway: 'The technologies already exist. The product doesn’t, so Squeaky Clean brings them home in one piece of furniture.',
+    },
+    process: [
+      { title: 'Scenarios', text: 'We started with two scenario collages imagining where home technology could go: one crowded and industrial, one calm and green.',
+        groups: [{ cols: 2, images: [['scenario-1', 'Scenario collage: an industrial future', [1800, 1013]], ['scenario-2', 'Scenario collage: a calm, green future', [1800, 1013]]] }] },
+      { title: 'Mood board', text: 'I pulled together the materials and details that shaped the look: warm walnut, terracotta breeze blocks, fluted glass, and soft rounded corners.',
+        groups: [{ cols: 1, images: [['mood-board', 'Mood board', [1800, 1013]]] }] },
+      { title: 'Concept exploration', text: 'We explored three directions, from grounded to blue sky: a cabinet with sealed cleaning chambers, a rotating carousel closet, and a porous ceramic shell that breathes. We moved forward with the zoned cabinet, which fits a standard closet footprint, then worked out how a sealed zone keeps ozone in and how a scanning strip identifies each garment.',
+        groups: [{ cols: 2, images: [['concepts-directions', 'Three directions: grounded, base, and blue sky', [2000, 1125]], ['concepts-zoned', 'Zoned cabinet, sealed zone, and scan and sort', [2000, 1125]]] }] },
+      { title: 'Sketches', text: 'I refined the zoned cabinet into a rounded walnut wardrobe with glass doors and a terracotta tile side panel, then sketched the key details: the control dial, a steam drawer for stains, swappable catalyst tiles, and the DNA storage module.',
+        groups: [{ cols: 3, images: [['sketch-details', 'Control dial, steam drawer, and swappable terracotta catalyst tiles', [1800, 1344]], ['sketch-steam', 'Steam cleaning drawer', [1800, 1344]], ['sketch-dna', 'DNA data storage module', [1272, 992]]] }] },
+      { title: 'Technical diagrams', text: 'I drew labeled diagrams to show how it works. Room air is filtered and dried, a generator turns it into ozone, and a fan pushes it down through each sealed zone. The catalyst tiles turn it back into oxygen before it leaves. During a cycle, a solenoid pin locks the door, a gasket seals it, and it only unlocks once the ozone sensor reads safe.',
+        groups: [
+          { title: 'Tech breakdown', cols: 1, images: [['diagram-tech', 'Tech breakdown: airflow, ozone, scanning, and sealing', [2000, 1125]]] },
+          { title: 'Locking', cols: 1, images: [['diagram-lock', 'Locking: solenoid, lock pin, and gasket, locked and open', [2000, 1125]]] },
+        ] },
+      { title: 'Team CAD', text: 'Alex Waters modeled the wardrobe in SolidWorks: 2100 mm wide, 2100 mm tall and 690 mm deep, with terracotta tiles on the side and a plinth that hides the air intake.',
+        groups: [
+          { cols: 1, images: [['cad-drawing', 'Team CAD: drawing with top, front, right, and isometric views', [2000, 1125]]] },
+          { cols: 3, images: [['cad-closed', 'Team CAD: closed, in a bedroom', [1643, 1232]], ['cad-open', 'Team CAD: doors open, steam drawer running', [1242, 931]], ['cad-open-angle', 'Team CAD: open from the side', [1332, 999]]] },
+          { cols: 4, images: [['cad-angle', 'Team CAD: three-quarter view', [717, 956]], ['cad-tiles-side', 'Team CAD: terracotta tile side panel', [699, 932]], ['cad-tiles', 'Team CAD: catalyst tile detail', [588, 784]], ['cad-lock-pin', 'Team CAD: door gasket and lock pin', [588, 784]]] },
+        ] },
+      { title: 'UI and Figma prototype', text: 'I designed the companion app and built the prototype in Figma, drawing on warm, dark interfaces with big, readable gauges. The flow follows one load from start to finish: welcome, home, load a zone, scan fabrics, choose a cycle, clean, and unlock.',
+        groups: [
+          { title: 'UI inspiration', cols: 1, images: [['ui-inspiration', 'UI inspiration', [2000, 1125]]] },
+          { title: 'App walkthrough', cols: 1, images: [['ui-screens', 'Welcome, home, load, scan, choose, clean, and unlock', [1767, 455]]] },
+        ] },
+    ],
+    details: { title: 'How it works', lists: {
+      'Cleaning': ['Sealed zones circulate ozone to clean and refresh clothes where they hang', 'A steam drawer pre-treats stains before a deep clean', 'Terracotta catalyst tiles turn the ozone back into oxygen before air leaves the cabinet'],
+      'Knowing each garment': ['An NIR strip reads each fiber’s light signature to set the right dose', 'RFID care-label tags give every garment a permanent ID', 'A DNA care record stays with the garment for resale or recycling'],
+      'Safety': ['A compressed gasket seals each zone', 'A solenoid pin keeps the door locked mid-cycle', 'Doors unlock only when the ozone sensor reads safe'],
+    } },
+    outcome: 'A wardrobe that stores and cleans clothes in one place, with no drum and no water down the drain. It’s speculative, but every part of it runs on technology that already works in hospitals, factories and recycling plants.',
+    outcomeImages: 1,
+    tools: ['Procreate', 'Vizcom', 'SolidWorks', 'Figma', 'Canva'],
+  },
+  {
     // REAL PROJECT. UI/UX case study. Add a context (class), timeline, or tools when you have them.
     slug: 'shop', featured: true,
     title: 'Is the Shop Open?',
@@ -1320,13 +1379,14 @@ if (isHome) {
         </section>` : ''}
         ${p.market ? `<section class="case-block case-fade" aria-labelledby="h-market">
           <div class="case-sec"><h3 id="h-market">Market</h3><div>
+            ${p.market.intro ? `<p class="market-intro">${esc(p.market.intro)}</p>` : ''}
             <table class="market">
-              <thead><tr><th scope="col">Product</th><th scope="col">${esc((p.market.labels || {}).base || 'Base')}</th><th scope="col">Price</th><th scope="col">${esc((p.market.labels || {}).note || 'What it does')}</th></tr></thead>
+              <thead><tr><th scope="col">${esc((p.market.labels || {}).product || 'Product')}</th><th scope="col">${esc((p.market.labels || {}).base || 'Base')}</th><th scope="col">${esc((p.market.labels || {}).price || 'Price')}</th><th scope="col">${esc((p.market.labels || {}).note || 'What it does')}</th></tr></thead>
               <tbody>${p.market.rows.map((r) => `
                 <tr>
                   <th scope="row">${esc(r.product)}</th>
                   <td data-label="${esc((p.market.labels || {}).base || 'Base')}">${esc(r.base)}</td>
-                  <td data-label="Price" class="market-price">${esc(r.price)}</td>
+                  <td data-label="${esc((p.market.labels || {}).price || 'Price')}"${(p.market.labels || {}).price ? '' : ' class="market-price"'}>${esc(r.price)}</td>
                   <td data-label="${esc((p.market.labels || {}).note || 'What it does')}">${esc(r.note)}</td>
                 </tr>`).join('')}
               </tbody>
