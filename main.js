@@ -127,15 +127,15 @@ const PROJECTS = [
     tools: ['CAD', '3D printing (TPU, PLA)', 'Rendering', 'Material research'],
   },
   {
-    // REAL PROJECT. IND 447 Bluetooth speaker. Final photos show in the Outcome gallery (finalShots).
+    // REAL PROJECT. Digital Twin 2 (IND 447) Bluetooth speaker. Final photos show in the Outcome gallery (finalShots).
     slug: 'speaker', featured: true,
     title: 'Bluetooth Speaker',
     summary: 'A battery-powered Bluetooth speaker held in one continuous ribbon of matte black loops.',
     tags: ['CAD', '3D printing', 'Electronics'],
-    context: 'IND 447',
+    context: 'Digital Twin 2',
     role: 'Sketching, CAD, prototyping, electronics, finishing', timeline: '', team: '',
     cover: 'images/speaker/cover.jpg', coverAlt: 'A blue speaker housing held inside a matte black frame that loops back and forth, with a stainless button and a small knob between the loops',
-    overview: 'IND 447 explores the relationship between digital and physical, with a focus on advanced CAD and rapid prototyping, exercising the classic process “from art to part.” The project: design and build a working Bluetooth speaker. My design wraps a blue housing in a single ribbon that loops back and forth, so the frame is both the stand and the face of the speaker.',
+    overview: 'Digital Twin 2 explores the relationship between digital and physical, with a focus on advanced CAD and rapid prototyping, exercising the classic process “from art to part.” The project: design and build a working Bluetooth speaker. My design wraps a blue housing in a single ribbon that loops back and forth, so the frame is both the stand and the face of the speaker.',
     requirements: [
       'Fully functional as a battery-powered Bluetooth speaker. If it doesn’t work, it isn’t complete.',
       'Every internal component solidly installed, with no dangling wires or rattling. It has to survive a strong shake.',
@@ -167,7 +167,12 @@ const PROJECTS = [
           { title: 'Color', cols: 3, images: [['print-blue', 'Housing and grille in blue', [1350, 1800]], ['print-black', 'Frame halves in matte black', [1350, 1800]]] },
         ] },
     ],
-    outcome: 'A working Bluetooth speaker where one continuous matte black ribbon loops around a blue housing, holding it up and framing it. The stainless power button and volume knob sit between the loops, and everything inside is mounted solidly enough to survive a shake.',
+    outcome: 'A working Bluetooth speaker where one continuous matte black ribbon loops around a blue housing, holding it up and framing it. The stainless power button and volume knob sit between the loops. It passed the shake test: after a strong shake it still played, with no rattling and nothing loose inside.',
+    // Videos of the speaker playing, shown in the Outcome section with playback controls and sound.
+    // To add one: put the .mp4 in videos/speaker/ and list it here, e.g.
+    //   videos: [{ file: 'playing-1.mp4', caption: 'Playing music' }, { file: 'playing-2.mp4', caption: 'Volume up' }],
+    // Optional: poster: 'final-1' shows that photo before the video plays. Nothing shows while this list is empty.
+    videos: [],
     finalShots: [['final-1', 'Front', [1344, 1800]], ['final-2', 'Three-quarter view', [1344, 1800]], ['final-3', 'Charging port side', [1344, 1800]], ['final-4', 'Studio view', [1350, 1800]]],
     tools: ['SolidWorks', '3D printing', 'Spray paint'],
   },
@@ -201,7 +206,7 @@ const PROJECTS = [
         groups: [{ wide: true, images: [['vbl-board', 'Off-Road Exploration mood board', [1800, 1165]]] }] },
       { title: 'Sketches', text: 'Sketches explored chunky, jeep-like bodies, storage compartments, and a friendly face that carries the Chatter Phone\u2019s personality into the new form.',
         groups: [{ wide: true, images: [['sketches-sheet', 'Concept sketches', [2000, 1116]]] }] },
-      { title: 'Render progression', text: 'I refined the design over eight rounds, moving between renders and quick sketch overlays. The shovel moved up to the roof, side compartments were added for rocks and treasures, the character face appeared, the top turned traffic-cone orange, and the cab became a lift-up lid with a joint the shovel clicks into.',
+      { title: 'Render progression', text: 'I refined the design over eight rounds, moving between Vizcom renders and quick sketch overlays. The shovel moved up to the roof, side compartments were added for rocks and treasures, the character face appeared, the top turned traffic-cone orange, and the cab became a lift-up lid with a joint the shovel clicks into.',
         groups: [{ images: [['round-1', 'Round 1: camo off-road start'], ['round-2', 'Round 2: sketch study'], ['round-3', 'Round 3: shovel on the roof, side compartments, and a face'], ['round-4', 'Round 4: traffic-cone orange top'], ['round-5', 'Round 5: sketch study'], ['round-6', 'Round 6: lift-up cab and click-in shovel'], ['round-7', 'Round 7: sketch study'], ['round-8', 'Round 8: sketch study']] }] },
       { title: 'Final design', text: 'The final rover pairs a snap-fit shovel and a wide storage bin with a lift-top shell, oversized wheels, and a 7-inch tow rope.',
         groups: [{ cols: 2, images: [['final-main', 'Snap-fit shovel, storage bin, and tow rope'], ['final-lift', 'Lift-top shell with storage underneath']] }] },
@@ -214,10 +219,10 @@ const PROJECTS = [
     } },
     outcome: "Chatter Rover keeps what people love about the Chatter Phone, a friendly face and a pull string, and gives kids more reasons to keep playing: a shovel to dig with, a bin to fill, a hidden compartment to discover, and wheels built for sand. Its 7-inch tow rope is long enough to pull and short enough to meet child safety standards.",
     outcomeImages: 1,   // optional: how many outcome photos to show (up to 3)
-    tools: [],
+    tools: ['Vizcom'],
   },
   {
-    slug: 'trace', featured: true,
+    slug: 'trace', featured: false, morePage: true,   // shows on the More Projects page instead of the home page
     title: 'Trace',
     summary: 'A smart catch tray that chimes if you\u2019re about to leave home without your everyday essentials.',
     tags: ['Product', 'Interaction', 'Research'],
@@ -407,14 +412,31 @@ const PROJECTS = [
     tools: ['Google Forms', 'In\u2011person interviews', 'Figma', 'Claude'],
   },
   {
-    // COMING SOON: shows a "Coming soon" panel instead of a cover image, and a short note when opened
-    slug: 'capstone', featured: true, comingSoon: true,
+    // CAPSTONE: research snapshot. Research is done (fall 2026); design and making happen in spring 2027.
+    // Keep it de-identified: no participant, expert, community, or city names.
+    slug: 'capstone', featured: true,
     title: 'Senior Capstone',
-    summary: 'Coming soon.',
-    tags: [],
-    cursor: 'Take a peek',
+    summary: 'A semester of research into how older adults manage their medications at home. Design and making start in spring 2027.',
+    tags: ['Research', 'Product'],
+    cursor: 'See the research',
     question: 'How might we make daily medication routines feel less like a burden and more like a moment of care?',
-    note: "I'm just getting started on my senior capstone. If you have any thoughts, experiences, or ideas about medication routines, I'd love to hear them. Feel free to reach out at",
+    snapshot: {
+      status: 'Research done, designing next',
+      intro: 'I spent the fall talking with older adults and experts about how medications actually get managed at home. Most of what I heard had nothing to do with remembering.',
+      timeline: [['Fall 2026', 'Research, in Advanced Research Methods'], ['Spring 2027', 'Design and making']],
+      methods: [
+        ['Literature review', 'Care theory, medication adherence studies, aging and caregiving research, packaging trials, and prescription labeling law.'],
+        ['Four expert interviews', 'Medical labeling and usability testing, healthcare human factors, the sociology of aging, and pharmacy practice.'],
+        ['Five conversations with older adults', 'Three at an independent living community and two with women in their own homes, one of them by text, with photos of her medication setup.'],
+        ['Objects, not behavior', 'I passed around an amber vial, a blister card and a pharmacy pouch and asked how people manage their medications. I never asked what they take or whether they miss doses.'],
+      ],
+      findings: [
+        ['Nobody mentioned forgetting.', 'Most medication products are built around reminders, but the problems people described were physical: caps that are hard on aging hands, small pills that spill and are hard to pick up, and pills that look alike.'],
+        ['Nothing in the home does both jobs.', 'The pharmacy vial holds the only label that says what a pill is, and a pill organizer gives that label up to make pills easier to take. Once a pill leaves its bottle, nothing in the house can identify it.'],
+        ['The real work happens at the refill.', 'People refill when they notice they\u2019re running low. That session is where the caps get opened, where mistakes happen, and the only point where family members were involved.'],
+      ],
+    },
+    note: "I start designing in January. If you have thoughts, experiences, or ideas about medication routines, I'd love to hear them. Email me at",
   },
   {
     slug: 'drift', featured: false,
@@ -649,7 +671,7 @@ const SKETCH_SETS = [
     ['grinder-6', 'Curved body with side handle', [1600, 843]],
     ['grinder-7', 'Side and front views', [1600, 969]],
   ] },
-  { title: 'IND 132', items: [
+  { title: 'IID Visualization Techniques', items: [
     ['ind132-boxes', 'Perspective study: stacked and nested boxes', [955, 587]],
     ['ind132-form-1', 'Perspective study: rounded form in sections', [924, 602]],
     ['ind132-form-2', 'Perspective study: rounded form with construction', [1291, 1090]],
@@ -662,7 +684,7 @@ const SKETCH_SETS = [
     ['ind132-cubes', 'Cube section studies', [992, 770]],
     ['ind132-cylinders', 'Rounded cylinder studies', [967, 728]],
   ] },
-  { title: 'IND 271', items: [
+  { title: 'Sustainable Product Systems', items: [
     ['ind271-sheet-1', 'Water bottle ideation sketches', [1600, 1056]],
     ['ind271-sheet-2', 'Exploded view and parts list', [1600, 1073]],
     ['ind271-sheet-3', 'Section views of the lid and body', [1600, 1119]],
@@ -731,6 +753,17 @@ const soonPanel = (cls) => `<div class="ph soon-panel ${cls}" style="--ar:16/10"
     </div>
   </div>`;
 
+/* Capstone research snapshot panel (home card and its opened view) */
+const snapPanel = (p, cls, withFindings = true) => `<div class="ph snap-panel ${cls}" style="--ar:16/10">
+    <div class="snap-inner">
+      <div class="snap-main">
+        <span class="soon-tag"><i></i>${esc(p.snapshot.status)}</span>
+        <p class="snap-q">${noWidow(p.question)}</p>
+      </div>
+      ${withFindings ? `<ol class="snap-finds" aria-label="What I found">${p.snapshot.findings.map(([t]) => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}
+    </div>
+  </div>`;
+
 /* The four studio objects (also used as section markers). viewBox 0 0 100 100 */
 const SVG = {
   knob: `<svg viewBox="0 0 100 100"><circle class="f-orange" cx="50" cy="50" r="48"/>${
@@ -796,7 +829,7 @@ document.body.insertAdjacentHTML('beforeend', `
         <li><a href="mailto:${esc(SITE.email)}">Email</a></li>
         <li><a href="${esc(SITE.linkedin)}" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="${esc(SITE.instagram)}" target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href="${esc(SITE.resume)}" download>Resume</a></li>
+        <li><a href="${esc(SITE.resume)}" target="_blank" rel="noopener">Resume</a></li>
         ${isHome ? '<li class="only-fine">Psst: type eyk on your keyboard.</li>' : ''}
       </ul>
     </div>
@@ -1025,6 +1058,177 @@ function closeLightbox() {
    G. HOME PAGE
    ===================================================================== */
 let Physics = null;
+/* Case study page template, shared by the home page and the More Projects page */
+const caseHTML = (p) => {
+  GALLERIES.case = [];
+  if (p.comingSoon) {
+    return `
+    <div class="case-hero case-soon-hero">${soonPanel('case-media')}</div>
+    <div class="case-inner case-soon">
+      <header class="case-fade">
+        <p class="case-kicker">Senior capstone, in progress</p>
+        <h2 class="case-question" id="case-title" tabindex="-1">${esc(p.question)}</h2>
+        <p class="case-note">${esc(p.note)} <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>.</p>
+      </header>
+    </div>`;
+  }
+  if (p.snapshot) {
+    const sn = p.snapshot;
+    return `
+    <div class="case-hero case-snap-hero">${snapPanel(p, 'case-media', false)}</div>
+    <div class="case-inner">
+      <header class="case-fade">
+        <p class="case-kicker">Senior capstone, in progress</p>
+        <h2 class="case-title" id="case-title" tabindex="-1">${esc(p.title)}</h2>
+        <p class="case-summary">${noWidow(sn.intro)}</p>
+      </header>
+      <dl class="case-meta case-fade">
+        ${sn.timeline.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}
+      </dl>
+      <section class="case-block case-fade" aria-labelledby="h-methods">
+        <div class="case-sec"><h3 id="h-methods">How I researched</h3><div>
+          <ul class="snap-methods">${sn.methods.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ul>
+        </div></div>
+      </section>
+      <section class="case-block case-fade" aria-labelledby="h-found">
+        <div class="case-sec"><h3 id="h-found">What I found</h3><div>
+          <ol class="findings snap-findings">${sn.findings.map(([t, d]) => `<li><h5>${esc(t)}</h5><p>${esc(d)}</p></li>`).join('')}</ol>
+        </div></div>
+      </section>
+      <section class="case-block case-fade" aria-labelledby="h-talk">
+        <div class="case-sec"><h3 id="h-talk">Talk to me</h3><div>
+          <p class="case-note snap-note">${esc(p.note)} <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>.</p>
+        </div></div>
+      </section>
+    </div>`;
+  }
+  const order = PROJECTS.filter((x) => x.featured).length > 1 && p.featured ? PROJECTS.filter((x) => x.featured) : PROJECTS;
+  const next = order[(order.indexOf(p) + 1) % order.length];   // "Next project" skips hidden ones
+  const SV = { All: 1, Most: 0.75, Half: 0.5, Some: 0.25, None: 0 };
+  const extras = (s) => [
+    s.findings ? `<ol class="findings">${s.findings.map(([t, d]) => `<li><h5>${esc(t)}</h5><p>${esc(d)}</p></li>`).join('')}</ol>` : '',
+    s.table ? `<table class="market dtable"><thead><tr>${s.table.head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
+      <tbody>${s.table.rows.map(([a, b]) => `<tr><th scope="row">${esc(a)}</th><td data-label="${esc(s.table.head[1])}">${esc(b)}</td></tr>`).join('')}</tbody></table>` : '',
+    s.survey ? `<div class="survey">${s.survey.map((c) => `<figure class="sv"><figcaption>${esc(c.q)}</figcaption>
+      <ul>${c.bars.map(([l, v, tone]) => `<li><span class="sv-l">${esc(l)}</span><span class="sv-track"><span class="sv-bar${tone ? ` is-${tone}` : ''}" style="--v:${SV[v]}"></span></span><span class="sv-v">${esc(v)}</span></li>`).join('')}</ul>
+      ${c.note ? `<p class="sv-note">${esc(c.note)}</p>` : ''}</figure>`).join('')}</div>` : '',
+    s.quotes ? `<div class="quotes"><h5>${esc(s.quotes.title)}</h5>${s.quotes.items.map((q) => `<blockquote>\u201c${esc(q)}\u201d</blockquote>`).join('')}</div>` : '',
+  ].join('');
+  const img = (name, alt, label, ar = [4, 3]) => media({ src: `images/${p.slug}/${name}.jpg`, alt, label, ar });
+  return `
+    <div class="case-hero">${media({ src: p.cover, alt: p.coverAlt, label: `${p.title} cover`, ar: [16, 10], lazy: false }, 'case-media')}</div>
+    <div class="case-inner">
+      <header class="case-fade">
+        ${p.context ? `<p class="case-kicker">${esc(p.context)}</p>` : ''}
+        <h2 class="case-title" id="case-title" tabindex="-1">${esc(p.title)}</h2>
+        <p class="case-summary">${noWidow(p.summary)}</p>
+      </header>
+      <dl class="case-meta case-fade">
+        ${[['Role', p.role], ['Timeline', p.timeline], ['Team', p.team], ['Tools', p.tools.join(', ')]]
+          .filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}
+      </dl>
+      ${p.link ? `<p class="case-link case-fade"><a class="btn" href="${esc(p.link.href)}" target="_blank" rel="noopener" data-cursor="Open">${esc(p.link.label)} <span aria-hidden="true">\u2197</span></a></p>` : ''}
+      ${p.about ? `<section class="case-block case-fade" aria-labelledby="h-about">
+        <div class="case-sec"><h3 id="h-about">${esc(p.about.title)}</h3><div><p class="about-note">${esc(p.about.text)}</p></div></div>
+      </section>` : ''}
+      ${p.overview ? `<section class="case-block case-fade" aria-labelledby="h-overview">
+        <div class="case-sec"><h3 id="h-overview">Overview</h3><div><p>${esc(p.overview)}</p></div></div>
+      </section>` : ''}
+      ${p.problem ? `<section class="case-block case-fade" aria-labelledby="h-problem">
+        <div class="case-sec"><h3 id="h-problem">${esc(p.problemTitle || 'Problem')}</h3><div><p>${esc(p.problem)}</p></div></div>
+      </section>` : ''}
+      ${p.requirements ? `<section class="case-block case-fade" aria-labelledby="h-req">
+        <div class="case-sec"><h3 id="h-req">Requirements</h3><div>
+          <ul class="checklist">${p.requirements.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
+        </div></div>
+      </section>` : ''}
+      ${p.goals ? `<section class="case-block case-fade" aria-labelledby="h-goals">
+        <div class="case-sec"><h3 id="h-goals">My goals</h3><div>
+          <ol class="goal-list">${p.goals.map((g) => `<li>${esc(g)}</li>`).join('')}</ol>
+        </div></div>
+      </section>` : ''}
+      ${p.market ? `<section class="case-block case-fade" aria-labelledby="h-market">
+        <div class="case-sec"><h3 id="h-market">Market</h3><div>
+          ${p.market.intro ? `<p class="market-intro">${esc(p.market.intro)}</p>` : ''}
+          <table class="market">
+            <thead><tr><th scope="col">${esc((p.market.labels || {}).product || 'Product')}</th><th scope="col">${esc((p.market.labels || {}).base || 'Base')}</th><th scope="col">${esc((p.market.labels || {}).price || 'Price')}</th><th scope="col">${esc((p.market.labels || {}).note || 'What it does')}</th></tr></thead>
+            <tbody>${p.market.rows.map((r) => `
+              <tr>
+                <th scope="row">${esc(r.product)}</th>
+                <td data-label="${esc((p.market.labels || {}).base || 'Base')}">${esc(r.base)}</td>
+                <td data-label="${esc((p.market.labels || {}).price || 'Price')}"${(p.market.labels || {}).price ? '' : ' class="market-price"'}>${esc(r.price)}</td>
+                <td data-label="${esc((p.market.labels || {}).note || 'What it does')}">${esc(r.note)}</td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+          ${p.market.takeaway ? `<p class="market-takeaway"><b>Where ${esc(p.market.fit || p.title.split(' ')[0])} fits:</b> ${esc(p.market.takeaway)}</p>` : ''}
+        </div></div>
+      </section>` : ''}
+      ${p.operations ? `<section class="case-block case-fade" aria-labelledby="h-ops">
+        <div class="case-sec"><h3 id="h-ops">Order of operations</h3><div></div></div>
+        <ol class="timeline">${p.operations.map(([t, d, pivot]) => `<li${pivot ? ' class="is-pivot"' : ''}><b>${esc(t)}</b>${d ? `<span>${esc(d)}</span>` : ''}</li>`).join('')}</ol>
+      </section>` : ''}
+      <section class="case-block case-fade" aria-labelledby="h-process">
+        <div class="case-sec"><h3 id="h-process">Process</h3><div></div></div>
+        <ol class="steps">${p.process.map((s, i) => (s.groups || s.wide) ? `
+          <li class="step step-wide">
+            <h4><span class="step-n">${i + 1}</span>${esc(s.title)}</h4>
+            <p>${esc(s.text)}</p>
+            ${extras(s)}
+            ${s.groupCols ? `<div class="group-grid">` : ''}${(s.groups || []).map((g) => `<div class="step-group">${g.title ? `<h5>${esc(g.title)}</h5>` : ''}
+              <div class="gallery${g.wide ? ' is-wide' : ''}${g.cols ? ` cols-${g.cols}` : ''}">${g.images.map(([file, cap, ar = [4, 3]]) => {
+                const k = GALLERIES.case.push({ title: cap, src: `images/${p.slug}/${file}.jpg`, ar }) - 1;
+                return `<figure class="gfig"><button type="button" class="gfig-btn" data-lb="${k}" data-cursor="Enlarge" aria-label="Enlarge: ${esc(cap)}">${media({ src: `images/${p.slug}/${file}.jpg`, alt: cap, label: cap, ar })}</button>${g.nocap ? '' : `<figcaption>${esc(cap)}</figcaption>`}</figure>`;
+              }).join('')}</div>${g.notes ? `<ol class="audit-notes">${g.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ol>` : ''}</div>`).join('')}${s.groupCols ? '</div>' : ''}
+          </li>` : `
+          <li class="step">
+            ${img(`process-${i + 1}`, `${p.title} process: ${s.title}`, `${p.title}, process ${i + 1}`, s.ar)}
+            <h4><span class="step-n">${i + 1}</span>${esc(s.title)}</h4>
+            <p>${esc(s.text)}</p>
+          </li>`).join('')}
+        </ol>
+      </section>
+      ${p.materials ? `<section class="case-block case-fade" aria-labelledby="h-mat">
+        <div class="case-sec"><h3 id="h-mat">Materials</h3><div class="next-cols">
+          ${Object.entries(p.materials).map(([k, items]) => `<div><h4>${esc(k)}</h4><ul>${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}
+        </div></div>
+      </section>` : ''}
+      ${p.details ? `<section class="case-block case-fade" aria-labelledby="h-details">
+        <div class="case-sec"><h3 id="h-details">${esc(p.details.title)}</h3><div class="next-cols">
+          ${Object.entries(p.details.lists).map(([k, items]) => `<div><h4>${esc(k)}</h4><ul>${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}
+        </div></div>
+      </section>` : ''}
+      ${(p.sections || []).map((sec, si) => `<section class="case-block case-fade" aria-labelledby="h-sec-${si}">
+        <div class="case-sec"><h3 id="h-sec-${si}">${esc(sec.title)}</h3><div class="text-sec">
+          ${sec.paras.map((x) => Array.isArray(x) ? `<p><b>${esc(x[0])}.</b> ${esc(x[1])}</p>` : `<p>${esc(x)}</p>`).join('')}
+        </div></div>
+      </section>`).join('')}
+      <section class="case-block case-fade" aria-labelledby="h-outcome">
+        <div class="case-sec"><h3 id="h-outcome">Outcome</h3><div><p>${esc(p.outcome)}</p></div></div>
+        ${p.videos && p.videos.length ? `<div class="case-videos has-${p.videos.length}">${p.videos.map((v) => `
+          <figure class="case-video"><video controls playsinline preload="metadata" src="videos/${p.slug}/${esc(v.file)}"${v.poster ? ` poster="images/${p.slug}/${esc(v.poster)}.jpg"` : ''}></video>${v.caption ? `<figcaption>${esc(v.caption)}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
+        ${p.finalShots ? `<div class="gallery cols-2 final-shots">${p.finalShots.map(([file, cap, ar]) => {
+          const k = GALLERIES.case.push({ title: cap, src: `images/${p.slug}/${file}.jpg`, ar }) - 1;
+          return `<figure class="gfig"><button type="button" class="gfig-btn" data-lb="${k}" data-cursor="Enlarge" aria-label="Enlarge: ${esc(cap)}">${media({ src: `images/${p.slug}/${file}.jpg`, alt: `${p.title}, ${cap.toLowerCase()}`, label: cap, ar })}</button></figure>`;
+        }).join('')}</div>` : `
+        <div class="outcome-grid has-${p.outcomeImages || 3}">
+          ${[img('outcome-1', `${p.title}, final design`, `${p.title}, outcome 1`, [16, 9]),
+             img('outcome-2', `${p.title}, detail view`, `${p.title}, outcome 2`),
+             img('outcome-3', `${p.title}, in use`, `${p.title}, outcome 3`),
+             img('outcome-4', `${p.title}, another view`, `${p.title}, outcome 4`)].slice(0, p.outcomeImages || 3).join('')}
+        </div>`}
+      </section>
+      ${p.nextTime ? `<section class="case-block case-fade" aria-labelledby="h-next">
+        <div class="case-sec"><h3 id="h-next">${esc(p.nextTitle || "What I'd do next time")}</h3><div class="next-cols">
+          ${Object.entries(p.nextTime).map(([k, items]) => `<div><h4>${esc(k)}</h4><ul>${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}
+        </div></div>
+      </section>` : ''}
+      <nav class="case-next case-fade" aria-label="Next project">
+        <button type="button" class="next-btn" data-next="${next.slug}" data-cursor="Next"><span class="next-label">Next project</span><span class="next-title">${esc(next.title)}</span></button>
+      </nav>
+    </div>`;
+};
+
 let caseEl = null, caseOpen = null, pushedCase = false;
 let requestCloseCase = () => {};
 
@@ -1035,9 +1239,9 @@ if (isHome) {
   const featured = PROJECTS.filter((p) => p.featured);
   $('#work-count').textContent = `(${featured.length})`;
   $('#project-grid').innerHTML = featured.map((p) => `
-    <li class="card${p.comingSoon ? ' is-wide' : ''}" data-slug="${p.slug}" data-reveal>
+    <li class="card${p.comingSoon || p.snapshot ? ' is-wide' : ''}" data-slug="${p.slug}" data-reveal>
       <a class="card-link" href="#case/${p.slug}" data-cursor="${esc(p.cursor || 'View project')}">
-        ${p.comingSoon ? soonPanel('card-media') : media({ src: p.cover, alt: p.coverAlt, label: `${p.title} cover`, ar: [16, 10] }, 'card-media')}
+        ${p.snapshot ? snapPanel(p, 'card-media') : p.comingSoon ? soonPanel('card-media') : media({ src: p.cover, alt: p.coverAlt, label: `${p.title} cover`, ar: [16, 10] }, 'card-media')}
         <div class="card-row"><h3 class="card-title">${esc(p.title)}</h3></div>
         <p class="card-summary">${noWidow(p.summary)}</p>
         ${p.tags.length ? `<ul class="tags">${p.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
@@ -1317,143 +1521,6 @@ if (isHome) {
   const baseTitle = document.title;
   let hiddenCard = null, caseReturnFocus = null;
 
-  const caseHTML = (p) => {
-    GALLERIES.case = [];
-    if (p.comingSoon) {
-      return `
-      <div class="case-hero case-soon-hero">${soonPanel('case-media')}</div>
-      <div class="case-inner case-soon">
-        <header class="case-fade">
-          <p class="case-kicker">Senior capstone, in progress</p>
-          <h2 class="case-question" id="case-title" tabindex="-1">${esc(p.question)}</h2>
-          <p class="case-note">${esc(p.note)} <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>.</p>
-        </header>
-      </div>`;
-    }
-    const order = PROJECTS.filter((x) => x.featured).length > 1 && p.featured ? PROJECTS.filter((x) => x.featured) : PROJECTS;
-    const next = order[(order.indexOf(p) + 1) % order.length];   // "Next project" skips hidden ones
-    const SV = { All: 1, Most: 0.75, Half: 0.5, Some: 0.25, None: 0 };
-    const extras = (s) => [
-      s.findings ? `<ol class="findings">${s.findings.map(([t, d]) => `<li><h5>${esc(t)}</h5><p>${esc(d)}</p></li>`).join('')}</ol>` : '',
-      s.table ? `<table class="market dtable"><thead><tr>${s.table.head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
-        <tbody>${s.table.rows.map(([a, b]) => `<tr><th scope="row">${esc(a)}</th><td data-label="${esc(s.table.head[1])}">${esc(b)}</td></tr>`).join('')}</tbody></table>` : '',
-      s.survey ? `<div class="survey">${s.survey.map((c) => `<figure class="sv"><figcaption>${esc(c.q)}</figcaption>
-        <ul>${c.bars.map(([l, v, tone]) => `<li><span class="sv-l">${esc(l)}</span><span class="sv-track"><span class="sv-bar${tone ? ` is-${tone}` : ''}" style="--v:${SV[v]}"></span></span><span class="sv-v">${esc(v)}</span></li>`).join('')}</ul>
-        ${c.note ? `<p class="sv-note">${esc(c.note)}</p>` : ''}</figure>`).join('')}</div>` : '',
-      s.quotes ? `<div class="quotes"><h5>${esc(s.quotes.title)}</h5>${s.quotes.items.map((q) => `<blockquote>\u201c${esc(q)}\u201d</blockquote>`).join('')}</div>` : '',
-    ].join('');
-    const img = (name, alt, label, ar = [4, 3]) => media({ src: `images/${p.slug}/${name}.jpg`, alt, label, ar });
-    return `
-      <div class="case-hero">${media({ src: p.cover, alt: p.coverAlt, label: `${p.title} cover`, ar: [16, 10], lazy: false }, 'case-media')}</div>
-      <div class="case-inner">
-        <header class="case-fade">
-          ${p.context ? `<p class="case-kicker">${esc(p.context)}</p>` : ''}
-          <h2 class="case-title" id="case-title" tabindex="-1">${esc(p.title)}</h2>
-          <p class="case-summary">${noWidow(p.summary)}</p>
-        </header>
-        <dl class="case-meta case-fade">
-          ${[['Role', p.role], ['Timeline', p.timeline], ['Team', p.team], ['Tools', p.tools.join(', ')]]
-            .filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}
-        </dl>
-        ${p.link ? `<p class="case-link case-fade"><a class="btn" href="${esc(p.link.href)}" target="_blank" rel="noopener" data-cursor="Open">${esc(p.link.label)} <span aria-hidden="true">\u2197</span></a></p>` : ''}
-        ${p.about ? `<section class="case-block case-fade" aria-labelledby="h-about">
-          <div class="case-sec"><h3 id="h-about">${esc(p.about.title)}</h3><div><p class="about-note">${esc(p.about.text)}</p></div></div>
-        </section>` : ''}
-        ${p.overview ? `<section class="case-block case-fade" aria-labelledby="h-overview">
-          <div class="case-sec"><h3 id="h-overview">Overview</h3><div><p>${esc(p.overview)}</p></div></div>
-        </section>` : ''}
-        ${p.problem ? `<section class="case-block case-fade" aria-labelledby="h-problem">
-          <div class="case-sec"><h3 id="h-problem">${esc(p.problemTitle || 'Problem')}</h3><div><p>${esc(p.problem)}</p></div></div>
-        </section>` : ''}
-        ${p.requirements ? `<section class="case-block case-fade" aria-labelledby="h-req">
-          <div class="case-sec"><h3 id="h-req">Requirements</h3><div>
-            <ul class="checklist">${p.requirements.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
-          </div></div>
-        </section>` : ''}
-        ${p.goals ? `<section class="case-block case-fade" aria-labelledby="h-goals">
-          <div class="case-sec"><h3 id="h-goals">My goals</h3><div>
-            <ol class="goal-list">${p.goals.map((g) => `<li>${esc(g)}</li>`).join('')}</ol>
-          </div></div>
-        </section>` : ''}
-        ${p.market ? `<section class="case-block case-fade" aria-labelledby="h-market">
-          <div class="case-sec"><h3 id="h-market">Market</h3><div>
-            ${p.market.intro ? `<p class="market-intro">${esc(p.market.intro)}</p>` : ''}
-            <table class="market">
-              <thead><tr><th scope="col">${esc((p.market.labels || {}).product || 'Product')}</th><th scope="col">${esc((p.market.labels || {}).base || 'Base')}</th><th scope="col">${esc((p.market.labels || {}).price || 'Price')}</th><th scope="col">${esc((p.market.labels || {}).note || 'What it does')}</th></tr></thead>
-              <tbody>${p.market.rows.map((r) => `
-                <tr>
-                  <th scope="row">${esc(r.product)}</th>
-                  <td data-label="${esc((p.market.labels || {}).base || 'Base')}">${esc(r.base)}</td>
-                  <td data-label="${esc((p.market.labels || {}).price || 'Price')}"${(p.market.labels || {}).price ? '' : ' class="market-price"'}>${esc(r.price)}</td>
-                  <td data-label="${esc((p.market.labels || {}).note || 'What it does')}">${esc(r.note)}</td>
-                </tr>`).join('')}
-              </tbody>
-            </table>
-            ${p.market.takeaway ? `<p class="market-takeaway"><b>Where ${esc(p.market.fit || p.title.split(' ')[0])} fits:</b> ${esc(p.market.takeaway)}</p>` : ''}
-          </div></div>
-        </section>` : ''}
-        ${p.operations ? `<section class="case-block case-fade" aria-labelledby="h-ops">
-          <div class="case-sec"><h3 id="h-ops">Order of operations</h3><div></div></div>
-          <ol class="timeline">${p.operations.map(([t, d, pivot]) => `<li${pivot ? ' class="is-pivot"' : ''}><b>${esc(t)}</b>${d ? `<span>${esc(d)}</span>` : ''}</li>`).join('')}</ol>
-        </section>` : ''}
-        <section class="case-block case-fade" aria-labelledby="h-process">
-          <div class="case-sec"><h3 id="h-process">Process</h3><div></div></div>
-          <ol class="steps">${p.process.map((s, i) => (s.groups || s.wide) ? `
-            <li class="step step-wide">
-              <h4><span class="step-n">${i + 1}</span>${esc(s.title)}</h4>
-              <p>${esc(s.text)}</p>
-              ${extras(s)}
-              ${s.groupCols ? `<div class="group-grid">` : ''}${(s.groups || []).map((g) => `<div class="step-group">${g.title ? `<h5>${esc(g.title)}</h5>` : ''}
-                <div class="gallery${g.wide ? ' is-wide' : ''}${g.cols ? ` cols-${g.cols}` : ''}">${g.images.map(([file, cap, ar = [4, 3]]) => {
-                  const k = GALLERIES.case.push({ title: cap, src: `images/${p.slug}/${file}.jpg`, ar }) - 1;
-                  return `<figure class="gfig"><button type="button" class="gfig-btn" data-lb="${k}" data-cursor="Enlarge" aria-label="Enlarge: ${esc(cap)}">${media({ src: `images/${p.slug}/${file}.jpg`, alt: cap, label: cap, ar })}</button>${g.nocap ? '' : `<figcaption>${esc(cap)}</figcaption>`}</figure>`;
-                }).join('')}</div>${g.notes ? `<ol class="audit-notes">${g.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ol>` : ''}</div>`).join('')}${s.groupCols ? '</div>' : ''}
-            </li>` : `
-            <li class="step">
-              ${img(`process-${i + 1}`, `${p.title} process: ${s.title}`, `${p.title}, process ${i + 1}`, s.ar)}
-              <h4><span class="step-n">${i + 1}</span>${esc(s.title)}</h4>
-              <p>${esc(s.text)}</p>
-            </li>`).join('')}
-          </ol>
-        </section>
-        ${p.materials ? `<section class="case-block case-fade" aria-labelledby="h-mat">
-          <div class="case-sec"><h3 id="h-mat">Materials</h3><div class="next-cols">
-            ${Object.entries(p.materials).map(([k, items]) => `<div><h4>${esc(k)}</h4><ul>${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}
-          </div></div>
-        </section>` : ''}
-        ${p.details ? `<section class="case-block case-fade" aria-labelledby="h-details">
-          <div class="case-sec"><h3 id="h-details">${esc(p.details.title)}</h3><div class="next-cols">
-            ${Object.entries(p.details.lists).map(([k, items]) => `<div><h4>${esc(k)}</h4><ul>${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}
-          </div></div>
-        </section>` : ''}
-        ${(p.sections || []).map((sec, si) => `<section class="case-block case-fade" aria-labelledby="h-sec-${si}">
-          <div class="case-sec"><h3 id="h-sec-${si}">${esc(sec.title)}</h3><div class="text-sec">
-            ${sec.paras.map((x) => Array.isArray(x) ? `<p><b>${esc(x[0])}.</b> ${esc(x[1])}</p>` : `<p>${esc(x)}</p>`).join('')}
-          </div></div>
-        </section>`).join('')}
-        <section class="case-block case-fade" aria-labelledby="h-outcome">
-          <div class="case-sec"><h3 id="h-outcome">Outcome</h3><div><p>${esc(p.outcome)}</p></div></div>
-          ${p.finalShots ? `<div class="gallery cols-2 final-shots">${p.finalShots.map(([file, cap, ar]) => {
-            const k = GALLERIES.case.push({ title: cap, src: `images/${p.slug}/${file}.jpg`, ar }) - 1;
-            return `<figure class="gfig"><button type="button" class="gfig-btn" data-lb="${k}" data-cursor="Enlarge" aria-label="Enlarge: ${esc(cap)}">${media({ src: `images/${p.slug}/${file}.jpg`, alt: `${p.title}, ${cap.toLowerCase()}`, label: cap, ar })}</button></figure>`;
-          }).join('')}</div>` : `
-          <div class="outcome-grid has-${p.outcomeImages || 3}">
-            ${[img('outcome-1', `${p.title}, final design`, `${p.title}, outcome 1`, [16, 9]),
-               img('outcome-2', `${p.title}, detail view`, `${p.title}, outcome 2`),
-               img('outcome-3', `${p.title}, in use`, `${p.title}, outcome 3`),
-               img('outcome-4', `${p.title}, another view`, `${p.title}, outcome 4`)].slice(0, p.outcomeImages || 3).join('')}
-          </div>`}
-        </section>
-        ${p.nextTime ? `<section class="case-block case-fade" aria-labelledby="h-next">
-          <div class="case-sec"><h3 id="h-next">${esc(p.nextTitle || "What I'd do next time")}</h3><div class="next-cols">
-            ${Object.entries(p.nextTime).map(([k, items]) => `<div><h4>${esc(k)}</h4><ul>${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}
-          </div></div>
-        </section>` : ''}
-        <nav class="case-next case-fade" aria-label="Next project">
-          <button type="button" class="next-btn" data-next="${next.slug}" data-cursor="Next"><span class="next-label">Next project</span><span class="next-title">${esc(next.title)}</span></button>
-        </nav>
-      </div>`;
-  };
   const coverOf = (slug) => $(`.card[data-slug="${slug}"] .card-media`);
   const flipFrom = (a, b) => ({ x: a.left - b.left, y: a.top - b.top, scaleX: a.width / b.width, scaleY: a.height / b.height, transformOrigin: '0 0' });
   const fill = (p) => {
@@ -1722,12 +1789,21 @@ if (page === 'fabrication') {
   };
 
   // project cards, like the home page
+  const MORE_CASES = PROJECTS.filter((p) => p.morePage);   // full case studies listed on this page (e.g. Trace)
   $('#fab-projects').innerHTML = `<ul class="projects fab-cards">${FAB_PROJECTS.map((p) => `
     <li class="card" data-slug="${p.slug}" data-reveal>
       <a class="card-link" href="#fab/${p.slug}" data-cursor="View project">
         ${media({ src: `images/fabrication/${p.key}.jpg`, alt: p.title, label: `${p.title} hero photo`, ar: [4, 3] }, 'card-media')}
         <div class="card-row"><h3 class="card-title">${esc(p.title)}</h3></div>
         <p class="card-summary">${esc(p.summary || '')}</p>
+        ${p.tags && p.tags.length ? `<ul class="tags">${p.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+      </a>
+    </li>`).join('')}${MORE_CASES.map((p) => `
+    <li class="card" data-slug="${p.slug}" data-reveal>
+      <a class="card-link" href="#fab/${p.slug}" data-cursor="View project">
+        ${media({ src: p.cover, alt: p.coverAlt || p.title, label: `${p.title} cover`, ar: [4, 3] }, 'card-media')}
+        <div class="card-row"><h3 class="card-title">${esc(p.title)}</h3></div>
+        <p class="card-summary">${noWidow(p.summary || '')}</p>
         ${p.tags && p.tags.length ? `<ul class="tags">${p.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
       </a>
     </li>`).join('')}</ul>`;
@@ -1752,19 +1828,25 @@ if (page === 'fabrication') {
 
   const open = (slug, fromCard) => {
     const pi = FAB_PROJECTS.findIndex((x) => x.slug === slug);
-    if (pi < 0 || caseOpen === slug) return;
-    const p = FAB_PROJECTS[pi];
+    const cp = MORE_CASES.find((x) => x.slug === slug);   // a full case study, like Trace
+    if ((pi < 0 && !cp) || caseOpen === slug) return;
+    const p = cp || FAB_PROJECTS[pi];
     caseOpen = slug;
-    GALLERIES.fabrication = FAB_IMAGES.slice(starts[pi], pi + 1 < starts.length ? starts[pi + 1] : FAB_IMAGES.length);   // enlarged view stays within this project
-    body.innerHTML = projectHTML(p, pi);
+    if (cp) { body.className = ''; body.innerHTML = caseHTML(cp); }
+    else {
+      body.className = 'case-inner fab-case';
+      GALLERIES.fabrication = FAB_IMAGES.slice(starts[pi], pi + 1 < starts.length ? starts[pi + 1] : FAB_IMAGES.length);   // enlarged view stays within this project
+      body.innerHTML = projectHTML(p, pi);
+    }
     $('#case-crumb-title').textContent = p.title;
     document.title = `${p.title} | Eliana King`;
     returnFocus = $(`.card[data-slug="${slug}"] .card-link`);
     caseEl.hidden = false; scroller.scrollTop = 0; lockScroll();
     // photos already downloaded (like the cover) show instantly instead of fading in
     $$('img', body).forEach((im) => { if (im.complete && im.naturalWidth) { im.style.transition = 'none'; im.classList.add('is-loaded'); } });
-    initScrub($('.fab', body)); fitRows();
-    const cover = coverOf(slug), target = $('.fab-media', body);
+    if (!cp) initScrub($('.fab', body));
+    fitRows();
+    const cover = coverOf(slug), target = $('.fab-media', body) || $('.case-media', body);
     if (motionOK) {
       const card = fromCard && cover ? cover.getBoundingClientRect() : null;
       gsap.set('.case-fade', { opacity: 0, y: 30 });
@@ -1781,7 +1863,7 @@ if (page === 'fabrication') {
   const close = () => {
     if (!caseOpen) return;
     const slug = caseOpen; caseOpen = null;
-    const cover = coverOf(slug), target = $('.fab-media', body);
+    const cover = coverOf(slug), target = $('.fab-media', body) || $('.case-media', body);
     const done = () => {
       caseEl.hidden = true; body.innerHTML = '';
       if (hasGSAP) gsap.set(caseEl.children, { clearProps: 'opacity' });
@@ -1816,6 +1898,10 @@ if (page === 'fabrication') {
   caseEl.addEventListener('click', (e) => {
     const b = e.target.closest('.jitem');
     if (b) openLightbox('fabrication', +b.dataset.index, b);
+    const g = e.target.closest('.gfig-btn');
+    if (g) openLightbox('case', +g.dataset.lb, g);
+    const nb = e.target.closest('.next-btn');
+    if (nb) location.href = `index.html#case/${nb.dataset.next}`;   // the next case study lives on the home page
   });
   window.addEventListener('popstate', () => {
     const m = location.hash.match(/^#fab\/([\w-]+)/);

@@ -756,3 +756,44 @@ p, li, dd, td, th, blockquote { text-wrap: pretty; }
 .case .market-intro { margin: 0 0 32px; max-width: 72ch; }
 .next-cols:has(> div:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 760px) { .next-cols:has(> div:nth-child(3)) { grid-template-columns: 1fr; } }
+
+/* Capstone research snapshot (home card and case page) */
+.snap-panel {
+  container-type: inline-size; display: grid; align-items: center;
+  background-color: var(--surface);
+  background-image: radial-gradient(circle, rgba(22, 22, 26, 0.12) 1px, transparent 1.6px);
+  background-size: 22px 22px;
+}
+.snap-inner { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 4cqw; align-items: center; padding: 0 5cqw; }
+.snap-main { display: flex; flex-direction: column; align-items: flex-start; gap: 2cqw; }
+.snap-q { margin: 0; font-family: var(--font-display); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; font-size: clamp(1.25rem, 3.4cqw, 2.6rem); color: var(--ink); text-wrap: balance; }
+.snap-finds { list-style: none; margin: 0; padding: 0; counter-reset: sf; display: grid; gap: 1.2cqw; }
+.snap-finds li { counter-increment: sf; display: grid; grid-template-columns: 2.6em 1fr; align-items: baseline; padding: 1.1cqw 1.6cqw; background: var(--paper); border-radius: 12px; box-shadow: 0 0 0 1px var(--line); font-weight: 600; font-size: clamp(0.85rem, 1.55cqw, 1.2rem); line-height: 1.3; }
+.snap-finds li::before { content: counter(sf, decimal-leading-zero); font-family: var(--font-mono); font-weight: 400; font-size: 0.8em; color: var(--orange); }
+@container (max-width: 620px) {
+  .snap-inner { grid-template-columns: 1fr; padding: 0 7cqw; }
+  .snap-finds { display: none; }
+  .snap-q { font-size: clamp(1.2rem, 7cqw, 2.2rem); }
+  .snap-main { gap: 4cqw; }
+}
+.case-snap-hero .snap-inner { grid-template-columns: 1fr; padding: 0 8cqw; }
+.case-snap-hero .snap-q { font-size: clamp(1.5rem, 5.6cqw, 3.6rem); max-width: 22ch; }
+.snap-methods { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.snap-methods li { display: grid; grid-template-columns: minmax(0, 15em) 1fr; gap: 8px 24px; padding-top: 18px; border-top: 1px solid var(--line); }
+.snap-methods b { font-weight: 600; }
+.snap-methods span { color: var(--ink-soft); line-height: 1.55; }
+@media (max-width: 720px) { .snap-methods li { grid-template-columns: 1fr; } }
+.case .snap-findings { grid-template-columns: 1fr; position: static; left: auto; transform: none; width: auto; }
+.snap-note { margin-top: 0; }
+/* About: spacing between paragraphs, and the skills list */
+.about-copy p + p { margin-top: 18px; }
+.about-skills { margin-top: 32px; }
+.about-sub { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 400; color: var(--ink-soft); margin: 0 0 10px; }
+.skill-tags { flex-wrap: wrap; }
+/* Outcome videos (with controls and sound) */
+.case-videos { display: grid; gap: 16px; margin-top: 32px; }
+.case-videos.has-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 720px) { .case-videos.has-2 { grid-template-columns: 1fr; } }
+.case-video { margin: 0; }
+.case-video video { display: block; width: 100%; height: auto; border-radius: var(--radius-m); background: #111; }
+.case-video figcaption { margin-top: 8px; font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-soft); }
