@@ -797,3 +797,6 @@ p, li, dd, td, th, blockquote { text-wrap: pretty; }
 .case-video { margin: 0; }
 .case-video video { display: block; width: 100%; height: auto; border-radius: var(--radius-m); background: #111; }
 .case-video figcaption { margin-top: 8px; font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-soft); }
+/* Portrait phone videos sit at a readable size instead of filling the column */
+.case-video.is-portrait { max-width: 340px; }
+.case-videos:has(.is-portrait) { grid-template-columns: repeat(auto-fill, minmax(0, 340px)); }

@@ -165,7 +165,8 @@ const PROJECTS = [
           { title: 'Sanding and primer', cols: 4, images: [['print-raw', 'Raw prints of the frame halves', [1800, 1350]], ['print-sanded', 'Sanded housing, grille, and base', [1800, 1350]], ['print-primer-2', 'Every part primed', [1800, 1350]], ['print-dryfit', 'Dry fit in primer', [1350, 1800]]] },
           { title: 'Inside the housing', cols: 3, images: [['print-inside-1', 'Mounts and shelves for each component', [1350, 1800]], ['print-inside-2', 'Holes for the button and volume knob', [1350, 1800]], ['print-inside-3', 'Inside view', [1350, 1800]]] },
           { title: 'Color', cols: 3, images: [['print-blue', 'Housing and grille in blue', [1350, 1800]], ['print-black', 'Frame halves in matte black', [1350, 1800]]] },
-        ] },
+        ],
+        videos: [{ file: 'primer-test.mp4', caption: 'First full test, assembled in primer before painting', poster: 'primer-test-poster', portrait: true }] },
     ],
     outcome: 'A working Bluetooth speaker where one continuous matte black ribbon loops around a blue housing, holding it up and framing it. The stainless power button and volume knob sit between the loops. It passed the shake test: after a strong shake it still played, with no rattling and nothing loose inside.',
     // Videos of the speaker playing, shown in the Outcome section with playback controls and sound.
@@ -182,7 +183,7 @@ const PROJECTS = [
     title: 'Chatter Rover Redesign',
     summary: 'A Fisher-Price Chatter Phone reimagined as a rugged pull-along rover for outdoor play.',
     tags: ['Toy design', 'Product', 'CMF'],
-    context: 'Fisher-Price redesign, IND 337',
+    context: 'Fisher-Price redesign, IID Visualization Techniques 2',
     role: 'Research, sketching, rendering, CMF', timeline: '', team: 'Solo',
     cover: 'images/rover/cover.jpg', coverAlt: 'Chatter Rover, a green toy rover with an orange lift-top cab and a friendly face, sitting in a sandbox',
     overview: "The brief was to redesign an iconic toy: the Fisher-Price Chatter Phone, which has barely changed since 1962. Research showed what to keep and what to rethink. Adults feel a strong nostalgia for it, while reviews of today's version point to a 4-inch cord that's too short, plastic that feels cheap, and play that doesn't hold kids' attention for long. Chatter Rover keeps the pull string and friendly face, but trades the rotary dial for a rugged off-road body built for the sandbox, with a snap-in shovel, a bin for collected treasures, and a lift-top cab that hides extra storage.",
@@ -226,7 +227,7 @@ const PROJECTS = [
     title: 'Trace',
     summary: 'A smart catch tray that chimes if you\u2019re about to leave home without your everyday essentials.',
     tags: ['Product', 'Interaction', 'Research'],
-    context: 'IND 339',
+    context: 'Semiotics',
     role: 'Research, concepts, storyboards, CMF', timeline: '', team: '',
     cover: 'images/trace/cover.jpg', coverAlt: 'Trace, a dark wood catch tray with two small speaker grilles, on a black backdrop',
     overview: "A smart catch tray that learns your routines and uses gentle chimes to remind you if you\u2019re leaving home without your everyday essentials. It brings calm and confidence to the moment of leaving home.",
@@ -274,12 +275,12 @@ const PROJECTS = [
     tools: [],
   },
   {
-    // REAL PROJECT. IND 475 group studio project. CAD (images marked "Team CAD") by Alex Waters.
+    // REAL PROJECT. Advanced Design Studio (IND 475) group project. CAD (images marked "Team CAD") by Alex Waters.
     slug: 'squeaky-clean', featured: true,
     title: 'Squeaky Clean',
     summary: 'A walnut wardrobe that cleans your clothes where they hang, so you never need a washing machine.',
     tags: ['Product', 'Interaction', 'Speculative'],
-    context: 'IND 475, speculative concept',
+    context: 'Advanced Design Studio, speculative concept',
     role: 'Mood board, concept description, sketches, technical diagrams, UI and Figma prototype', timeline: 'Fall 2026, one semester', team: 'Eliana King, Alex Waters, Sarah Mason',
     link: { label: 'Try the prototype in Figma', href: 'https://www.figma.com/proto/FjfGaKroYm2PifQN5ckcmD/Laundry-UI-v2?node-id=1-139&p=f&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A130&show-proto-sidebar=1' },
     cover: 'images/squeaky-clean/cover.jpg', coverAlt: 'A rounded walnut wardrobe with frosted glass doors and four drawers in a sunlit bedroom',
@@ -753,6 +754,10 @@ const soonPanel = (cls) => `<div class="ph soon-panel ${cls}" style="--ar:16/10"
     </div>
   </div>`;
 
+/* Videos with playback controls and sound (no autoplay, no loop). v: { file, caption, poster, portrait } */
+const videoHTML = (slug, vids) => `<div class="case-videos has-${vids.length}">${vids.map((v) => `
+  <figure class="case-video${v.portrait ? ' is-portrait' : ''}"><video controls playsinline preload="metadata" src="videos/${slug}/${esc(v.file)}"${v.poster ? ` poster="images/${slug}/${esc(v.poster)}.jpg"` : ''}></video>${v.caption ? `<figcaption>${esc(v.caption)}</figcaption>` : ''}</figure>`).join('')}</div>`;
+
 /* Capstone research snapshot panel (home card and its opened view) */
 const snapPanel = (p, cls, withFindings = true) => `<div class="ph snap-panel ${cls}" style="--ar:16/10">
     <div class="snap-inner">
@@ -1179,7 +1184,7 @@ const caseHTML = (p) => {
               <div class="gallery${g.wide ? ' is-wide' : ''}${g.cols ? ` cols-${g.cols}` : ''}">${g.images.map(([file, cap, ar = [4, 3]]) => {
                 const k = GALLERIES.case.push({ title: cap, src: `images/${p.slug}/${file}.jpg`, ar }) - 1;
                 return `<figure class="gfig"><button type="button" class="gfig-btn" data-lb="${k}" data-cursor="Enlarge" aria-label="Enlarge: ${esc(cap)}">${media({ src: `images/${p.slug}/${file}.jpg`, alt: cap, label: cap, ar })}</button>${g.nocap ? '' : `<figcaption>${esc(cap)}</figcaption>`}</figure>`;
-              }).join('')}</div>${g.notes ? `<ol class="audit-notes">${g.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ol>` : ''}</div>`).join('')}${s.groupCols ? '</div>' : ''}
+              }).join('')}</div>${g.notes ? `<ol class="audit-notes">${g.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ol>` : ''}</div>`).join('')}${s.groupCols ? '</div>' : ''}${s.videos && s.videos.length ? videoHTML(p.slug, s.videos) : ''}
           </li>` : `
           <li class="step">
             ${img(`process-${i + 1}`, `${p.title} process: ${s.title}`, `${p.title}, process ${i + 1}`, s.ar)}
@@ -1205,8 +1210,7 @@ const caseHTML = (p) => {
       </section>`).join('')}
       <section class="case-block case-fade" aria-labelledby="h-outcome">
         <div class="case-sec"><h3 id="h-outcome">Outcome</h3><div><p>${esc(p.outcome)}</p></div></div>
-        ${p.videos && p.videos.length ? `<div class="case-videos has-${p.videos.length}">${p.videos.map((v) => `
-          <figure class="case-video"><video controls playsinline preload="metadata" src="videos/${p.slug}/${esc(v.file)}"${v.poster ? ` poster="images/${p.slug}/${esc(v.poster)}.jpg"` : ''}></video>${v.caption ? `<figcaption>${esc(v.caption)}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
+        ${p.videos && p.videos.length ? videoHTML(p.slug, p.videos) : ''}
         ${p.finalShots ? `<div class="gallery cols-2 final-shots">${p.finalShots.map(([file, cap, ar]) => {
           const k = GALLERIES.case.push({ title: cap, src: `images/${p.slug}/${file}.jpg`, ar }) - 1;
           return `<figure class="gfig"><button type="button" class="gfig-btn" data-lb="${k}" data-cursor="Enlarge" aria-label="Enlarge: ${esc(cap)}">${media({ src: `images/${p.slug}/${file}.jpg`, alt: `${p.title}, ${cap.toLowerCase()}`, label: cap, ar })}</button></figure>`;
