@@ -285,6 +285,15 @@ const PROJECTS = [
     link: { label: 'Try the prototype in Figma', href: 'https://www.figma.com/proto/FjfGaKroYm2PifQN5ckcmD/Laundry-UI-v2?node-id=1-139&p=f&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A130&show-proto-sidebar=1' },
     cover: 'images/squeaky-clean/cover.jpg', coverAlt: 'A rounded walnut wardrobe with frosted glass doors and four drawers in a sunlit bedroom',
     overview: 'Squeaky Clean is a walnut wardrobe that stores and cleans clothes in the same place. Sealed zones circulate ozone to refresh garments, a steam drawer treats stains, and terracotta catalyst tiles turn the ozone back into clean oxygen. Built-in scanners read each garment’s fabric to set the right clean, and a DNA care label keeps a record that travels with the garment for resale or recycling. It’s a speculative concept, built on technologies that already work in medical, industrial and recycling settings but not yet at home.',
+    requirementsTitle: 'The brief',
+    requirements: [
+      'A speculative design proposal for a product that doesn\u2019t exist yet',
+      'An inspiration and mood board, and a description of the concept',
+      '3H and trend analysis of every technology in the concept',
+      'Analog and digital concept sketches that show how the concept evolved',
+      'A CAD model with beauty shots',
+      'For extra credit, a concept UI showing how people would use it',
+    ],
     market: {
       intro: 'Why does a 2026 washer still look and work like one from 1947? The drum, motor and wash-rinse-spin process have barely changed since the early 1900s. Today’s machines add heat-pump drying, AI cycles, auto dosing and apps, but water and energy are still their biggest impacts, and laundry microfibers make up about a third of primary ocean microplastics. Ozone disinfection and fabric sensing already work in hospitals and industry, just not in home laundry. We mapped each technology across three horizons: what people use now, where it already exists, and how it could work at home.',
       labels: { product: 'Technology', base: 'H1: today', price: 'H2: in industry', note: 'H3: in the home' },
@@ -1143,7 +1152,7 @@ const caseHTML = (p) => {
         <div class="case-sec"><h3 id="h-problem">${esc(p.problemTitle || 'Problem')}</h3><div><p>${esc(p.problem)}</p></div></div>
       </section>` : ''}
       ${p.requirements ? `<section class="case-block case-fade" aria-labelledby="h-req">
-        <div class="case-sec"><h3 id="h-req">Requirements</h3><div>
+        <div class="case-sec"><h3 id="h-req">${esc(p.requirementsTitle || 'Requirements')}</h3><div>
           <ul class="checklist">${p.requirements.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
         </div></div>
       </section>` : ''}
